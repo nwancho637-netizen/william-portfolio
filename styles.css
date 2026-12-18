@@ -525,3 +525,72 @@ svg { display: block; }
   .proof-shot--c { max-width: none; }
   .proof-note { padding-left: 0; }
 }
+
+/* Proof gallery additions */
+.proof-shot--d { grid-area: d; margin-top: -24px; }
+.proof-gallery {
+  grid-template-areas:
+    "a b"
+    "a c"
+    "d c"
+    "d note";
+}
+@media (max-width: 900px) {
+  .proof-gallery {
+    grid-template-areas:
+      "a b"
+      "c d"
+      "note note";
+  }
+  .proof-shot--d { margin-top: 0; }
+}
+@media (max-width: 700px) {
+  .proof-gallery {
+    grid-template-areas: "a" "b" "c" "d" "note";
+  }
+}
+
+/* Company profile showcase */
+.profile-showcase { margin-top: 92px; padding-top: 44px; border-top: 1px solid var(--line); }
+.profile-showcase-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
+.profile-showcase-head h3 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -.04em; margin: 0 0 12px; }
+.profile-showcase-copy { max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.8; margin: 0; }
+.profile-open { flex-shrink: 0; }
+.profile-spread { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, .85fr); gap: 24px; align-items: end; }
+.profile-page { margin: 0; min-width: 0; }
+.profile-page-frame {
+  position: relative;
+  background: #0A0F13;
+  border: 1px solid var(--line);
+  padding: 12px;
+  overflow: hidden;
+}
+.profile-page-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.707 / 1;
+  border: 0;
+  background: #fff;
+  pointer-events: none;
+}
+.profile-page--cover .profile-page-frame iframe { aspect-ratio: 0.75 / 1; }
+.profile-page-tag {
+  position: absolute;
+  top: 12px; left: 12px; z-index: 2;
+  padding: 7px 10px;
+  background: rgba(13,17,20,.76);
+  border: 1px solid rgba(236,237,232,.12);
+  color: var(--paper);
+  font-size: 10px; font-weight: 600; letter-spacing: .06em;
+}
+.profile-page figcaption { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+
+@media (max-width: 1000px) {
+  .profile-spread { grid-template-columns: 1fr 1fr; }
+  .profile-page--cover { grid-column: span 2; max-width: 760px; }
+}
+@media (max-width: 700px) {
+  .profile-showcase-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .profile-spread { grid-template-columns: 1fr; }
+  .profile-page--cover { grid-column: auto; max-width: none; }
+}
